@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h2>Welcome {{ request.user.username }}</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <p>
+        <a href="{% url 'add_cash' %}">Add Cash</a> |
+        <a href="{% url 'add_expense' %}">Add Expense</a>
+        <a href="{% url 'profile' %}">Profile</a> |
+        <a href="{% url 'logout' %}">Logout</a>
+    </p>
+
+    <h3>Summary</h3>
+    <p>Total Cash: {{ total_cash }}</p>
+    <p>Total Expense: {{ total_expense }}</p>
+    <p>Balance: {{ balance }}</p>
+
+    <h3>Cash History</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Source</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Date</th>
+        </tr>
+        {% for cash in cash_list %}
+        <tr>
+            <td>{{ cash.source }}</td>
+            <td>{{ cash.amount }}</td>
+            <td>{{ cash.description }}</td>
+            <td>{{ cash.datetime }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Expense History</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Date</th>
+        </tr>
+        {% for expense in expense_list %}
+        <tr>
+            <td>{{ expense.description }}</td>
+            <td>{{ expense.amount }}</td>
+            <td>{{ expense.datetime }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
