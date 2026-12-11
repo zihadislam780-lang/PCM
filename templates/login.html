@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Login</title>
-</head>
-<body>
+
+{% extends 'base.html' %}
+
+{% block title %}Login - ManageCash{% endblock %}
+
+{% block content %}
     <h2>Login</h2>
 
     {% if messages %}
@@ -27,3 +27,4 @@
     <p>Don't have an account? <a href="{% url 'registration' %}">Register</a></p>
 </body>
 </html>
+{% endblock %}

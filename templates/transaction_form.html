@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Transaction</title>
-</head>
-<body>
+
+{% extends 'base.html' %}
+
+{% block title %}Transaction - ManageCash{% endblock %}
+
+{% block content %}
     {% if type == "cash" %}
         <h2>Add Cash</h2>
     {% else %}
@@ -30,3 +30,4 @@
     <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
 </body>
 </html>
+{% endblock %}

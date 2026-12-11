@@ -1,10 +1,9 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - ManageCash{% endblock %}
+
+{% block content %}
     <h2>Welcome {{ request.user.username }}</h2>
 
     {% if messages %}
@@ -60,3 +59,4 @@
     </table>
 </body>
 </html>
+{% endblock %}

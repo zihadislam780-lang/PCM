@@ -1,9 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Profile</title>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{% block title %}Profile - ManageCash{% endblock %}
+
+{% block content %}
     <h2>My Profile</h2>
 
     {% if messages %}
@@ -44,3 +43,4 @@
     <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
 </body>
 </html>
+{% endblock %}
